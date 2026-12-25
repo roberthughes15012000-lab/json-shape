@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>json-shape</title>
+  <style>
+    :root { --bg:#181512; --card:#231e19; --fg:#f5efe6; --muted:#a89d91; --accent:#f59e0b; --border:#3b3229; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-monospace,Consolas,monospace; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>json-shape</h1>
+    <p>Client-side JSON formatter, key counter, and schema summary tool</p>
+    <label>JSON Input<textarea id="src" rows="6">{"service":"edge","ports":[80,443],"ok":true}</textarea></label>
+     <button id="go">Inspect</button><pre id="out"></pre>
+  </main>
+  <script>
+    function go(){try{const v=JSON.parse(src.value);const keys=typeof v==='object'&&v?Object.keys(v).length:0;out.textContent=`Valid JSON (${Array.isArray(v)?'array':typeof v}, top keys: ${keys})\n\n`+JSON.stringify(v,null,2);}catch(e){out.textContent='Parse error: '+e.message;}}document.getElementById('go').onclick=go;go();
+  </script>
+</body>
+</html>
